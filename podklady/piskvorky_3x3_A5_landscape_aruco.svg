@@ -1,0 +1,79 @@
+<svg id="aruco-board-svg" xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148" style="display:block; background:#ffffff; max-width:100%; height:auto;">
+<rect x="0" y="0" width="210" height="148" fill="#ffffff" />
+<g id="aruco-TL-id-0" transform="translate(11.000, 11.000)">
+<rect x="0" y="0" width="20.000" height="20.000" fill="#000000" />
+<rect x="2.857" y="2.857" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="5.714" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="8.571" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="11.429" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<text x="10.000" y="-2.000" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#64748b">ID:0 (TL)</text>
+</g>
+<g id="aruco-TR-id-1" transform="translate(179.000, 11.000)">
+<rect x="0" y="0" width="20.000" height="20.000" fill="#000000" />
+<rect x="2.857" y="2.857" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="5.714" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="8.571" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="11.429" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="8.571" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="11.429" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="14.286" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<text x="10.000" y="-2.000" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#64748b">ID:1 (TR)</text>
+</g>
+<g id="aruco-BR-id-2" transform="translate(179.000, 117.000)">
+<rect x="0" y="0" width="20.000" height="20.000" fill="#000000" />
+<rect x="2.857" y="2.857" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="5.714" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="8.571" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="11.429" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="5.714" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="14.286" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<text x="10.000" y="24.000" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#64748b">ID:2 (BR)</text>
+</g>
+<g id="aruco-BL-id-3" transform="translate(11.000, 117.000)">
+<rect x="0" y="0" width="20.000" height="20.000" fill="#000000" />
+<rect x="2.857" y="2.857" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="5.714" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="8.571" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="2.857" y="11.429" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="5.714" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="8.571" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<rect x="11.429" y="14.286" width="2.857" height="2.857" fill="#ffffff" />
+<text x="10.000" y="24.000" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#64748b">ID:3 (BL)</text>
+</g>
+<g id="tic-tac-toe-grid">
+<rect x="48.000" y="17.000" width="114.000" height="114.000" fill="none" stroke="#cbd5e1" stroke-width="0.4" rx="1.5" />
+<line x1="86.000" y1="17.000" x2="86.000" y2="131.000" stroke="#0f172a" stroke-width="1.1" stroke-linecap="round" />
+<line x1="48.000" y1="55.000" x2="162.000" y2="55.000" stroke="#0f172a" stroke-width="1.1" stroke-linecap="round" />
+<line x1="124.000" y1="17.000" x2="124.000" y2="131.000" stroke="#0f172a" stroke-width="1.1" stroke-linecap="round" />
+<line x1="48.000" y1="93.000" x2="162.000" y2="93.000" stroke="#0f172a" stroke-width="1.1" stroke-linecap="round" />
+<line x1="64.800" y1="36.000" x2="69.200" y2="36.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="67.000" y1="33.800" x2="67.000" y2="38.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="50.000" y="21.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">A1</text>
+<line x1="102.800" y1="36.000" x2="107.200" y2="36.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="105.000" y1="33.800" x2="105.000" y2="38.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="88.000" y="21.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">B1</text>
+<line x1="140.800" y1="36.000" x2="145.200" y2="36.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="143.000" y1="33.800" x2="143.000" y2="38.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="126.000" y="21.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">C1</text>
+<line x1="64.800" y1="74.000" x2="69.200" y2="74.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="67.000" y1="71.800" x2="67.000" y2="76.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="50.000" y="59.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">A2</text>
+<line x1="102.800" y1="74.000" x2="107.200" y2="74.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="105.000" y1="71.800" x2="105.000" y2="76.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="88.000" y="59.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">B2</text>
+<line x1="140.800" y1="74.000" x2="145.200" y2="74.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="143.000" y1="71.800" x2="143.000" y2="76.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="126.000" y="59.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">C2</text>
+<line x1="64.800" y1="112.000" x2="69.200" y2="112.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="67.000" y1="109.800" x2="67.000" y2="114.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="50.000" y="97.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">A3</text>
+<line x1="102.800" y1="112.000" x2="107.200" y2="112.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="105.000" y1="109.800" x2="105.000" y2="114.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="88.000" y="97.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">B3</text>
+<line x1="140.800" y1="112.000" x2="145.200" y2="112.000" stroke="#cbd5e1" stroke-width="0.25" />
+<line x1="143.000" y1="109.800" x2="143.000" y2="114.200" stroke="#cbd5e1" stroke-width="0.25" />
+<text x="126.000" y="97.200" font-family="JetBrains Mono, monospace" font-size="2.6" fill="#94a3b8">C3</text>
+</g>
+</svg>

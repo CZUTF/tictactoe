@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UR Piškvorky 3×3</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-badge">UR</div>
+      <div>
+        <div class="app-title">Robotické Piškvorky 3×3</div>
+        <div class="app-sub">Universal Robots CB3 + Intel RealSense D435i</div>
+      </div>
+    </div>
+
+    <div class="topbar-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="game" id="tab-btn-game">Hra</button>
+      <button class="tab-btn" data-tab="cal" id="tab-btn-cal">Kalibrace a nastavení</button>
+    </div>
+
+    <div class="topbar-right">
+      <span class="conn-pill" id="pill-ur">UR: Odpojeno</span>
+      <span class="conn-pill" id="pill-cam">D435i: Odpojeno</span>
+      <button class="icon-btn" id="btn-sound" title="Zvukové efekty">🔊 Zvuk</button>
+      <button class="icon-btn" id="btn-voice" title="Hlasové hlášky">🗣️ Hlas</button>
+      <button class="icon-btn" id="btn-fullscreen" title="Celoobrazovkový režim pro děti">⛶ Pro děti</button>
+      <button class="stop-btn" id="btn-estop">■ STOP</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: HRA ==================== -->
+    <section id="tab-game" class="tab-panel active">
+      <div id="status-banner" class="status-banner color-slate">
+        <div class="status-icon" id="status-icon">🤖</div>
+        <div class="status-text">
+          <h1 id="status-title">Připojování…</h1>
+          <p id="status-subtitle">Načítám stav robotu a kamery.</p>
+          <div class="confirm-bar-wrap" id="confirm-bar-wrap">
+            <div class="confirm-bar-fill" id="confirm-bar-fill"></div>
+          </div>
+        </div>
+        <div class="status-actions">
+          <button class="btn-primary btn-xl" id="btn-new-game">▶ Nová hra</button>
+          <button class="btn-warning btn-lg hidden" id="btn-resume">↻ Pokračovat</button>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <div class="card camera-card">
+          <div class="card-head">
+            <h2>Živý pohled kamery</h2>
+            <div class="badges">
+              <span class="badge" id="badge-markers">0/4 markery</span>
+              <span class="badge" id="badge-hand">Bez překážky</span>
+            </div>
+          </div>
+          <div class="video-frame">
+            <img id="img-camera" src="/api/video/camera" alt="Kamera D435i" />
+          </div>
+          <div class="info-line" id="last-action-info">Připraveno.</div>
+        </div>
+
+        <div class="card board-card">
+          <div class="card-head">
+            <h2>Hrací deska</h2>
+            <div class="symbol-pills">
+              <span class="sym-pill" id="pill-human-sym">Hráč: ?</span>
+              <span class="sym-pill" id="pill-robot-sym">Robot: ?</span>
+              <button class="btn-ghost btn-xs hidden" id="btn-swap-sym" title="Opravit rozpoznaný symbol po 1. tahu">⇄ Prohodit X/O</button>
+            </div>
+          </div>
+
+          <div class="ttt-board-wrap">
+            <div class="ttt-board" id="ttt-board"></div>
+          </div>
+
+          <div class="score-row">
+            <div class="score-box">
+              <span class="score-label">Odehráno</span>
+              <strong id="stat-games">0</strong>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Remízy</span>
+              <strong id="stat-draws">0</strong>
+            </div>
+            <div class="score-box">
+              <span class="score-label">Výhry robotu</span>
+              <strong id="stat-robot-wins">0</strong>
+            </div>
+          </div>
+
+          <div class="sim-controls hidden" id="sim-controls">
+            <div class="sim-title">Virtuální kamera — rychlé testování</div>
+            <div class="sim-row">
+              <label>Symbol:
+                <select id="sim-symbol">
+                  <option value="X">X</option>
+                  <option value="O">O</option>
+                </select>
+              </label>
+              <label>Barva:
+                <select id="sim-color">
+                  <option value="black">Černá</option>
+                  <option value="blue">Modrá</option>
+                  <option value="red">Červená</option>
+                  <option value="green">Zelená</option>
+                  <option value="orange">Oranžová</option>
+                </select>
+              </label>
+              <button class="btn-secondary btn-sm" id="btn-sim-hand">✋ Ruka nad deskou</button>
+              <button class="btn-secondary btn-sm" id="btn-sim-clear">📄 Čistý papír</button>
+              <button class="btn-secondary btn-sm" id="btn-sim-shift">↻ Posunout/otočit papír</button>
+            </div>
+            <div class="sim-hint">Klikni na prázdné políčko na desce výše pro simulované nakreslení tahu dítěte.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KALIBRACE A NASTAVENÍ ==================== -->
+    <section id="tab-cal" class="tab-panel">
+      <div class="cal-layout">
+        <!-- Hardware Connection -->
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Připojení hardwaru</h2>
+            <span class="badge" id="cal-hw-badge">Stav</span>
+          </div>
+          <div class="form-grid">
+            <label>IP adresa robotu UR:
+              <input type="text" id="cfg-ur-ip" value="192.168.10.3" />
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-sim-ur" />
+              <span>Simulátor UR (bez reálného robotu)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-sim-cam" />
+              <span>Virtuální kamera (test bez D435i)</span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" id="btn-connect">Připojit / Použít</button>
+            <button class="btn-secondary" id="btn-move-look">Najet do pohledové pozice</button>
+            <button class="btn-warning" id="btn-unlock">Odblokovat Protective Stop</button>
+          </div>
+          <div class="telemetry-box" id="telemetry-box">
+            <div><strong>TCP [m, rad]:</strong> <span id="tel-tcp">-</span></div>
+            <div><strong>Klouby [rad]:</strong> <span id="tel-joints">-</span></div>
+            <div><strong>Režim / Bezpečnost:</strong> <span id="tel-mode">-</span></div>
+            <div id="tel-errors" style="color:#fca5a5"></div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Calibration Wizard -->
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Jednorázová kalibrace desky a stolu</h2>
+            <span class="badge" id="cal-status-badge">Nekalibrováno</span>
+          </div>
+
+          <div class="cal-step">
+            <h3>Krok A: Pohledová pozice (38–55 cm nad stolem)</h3>
+            <p class="muted">Ručně nebo přes Freedrive nastav robot vysoko nad stůl tak, aby kamera viděla všechny 4 ArUco markery (ID 0–3) na čistém papíře A5.</p>
+            <button class="btn-primary" id="btn-cal-look">📷 Uložit pohledovou pozici a hloubku</button>
+            <span class="cal-check" id="cal-look-ok">Neuloženo</span>
+          </div>
+
+          <div class="cal-step">
+            <h3>Krok B: Dotek špičkou fixy středů 4 markerů (stejná svislá orientace)</h3>
+            <p class="muted">Nastav fixu svisle nad střed ID 0, jemně sjeď na papír (lehké stlačení pružinky) a ulož ID 0. Pak se přisuň k dalším rohům tlačítky níže (orientace zůstane zamčená).</p>
+
+            <div class="jog-panel">
+              <div class="jog-head">
+                <span>Jemný posun TCP (Jog):</span>
+                <div class="step-selector">
+                  <button class="step-btn" data-step="1">1 mm</button>
+                  <button class="step-btn active" data-step="5">5 mm</button>
+                  <button class="step-btn" data-step="20">20 mm</button>
+                  <button class="step-btn" data-step="50">50 mm</button>
+                </div>
+                <label class="check-row small">
+                  <input type="checkbox" id="jog-lock-ori" checked />
+                  <span>Zamknout orientaci (ID 0)</span>
+                </label>
+              </div>
+              <div class="jog-grid">
+                <button class="jog-btn" data-dx="-1" data-dy="0" data-dz="0">X −</button>
+                <button class="jog-btn" data-dx="0" data-dy="1" data-dz="0">Y +</button>
+                <button class="jog-btn" data-dx="1" data-dy="0" data-dz="0">X +</button>
+                <button class="jog-btn" data-dx="0" data-dy="0" data-dz="1">Z ↑ (nahoru)</button>
+                <button class="jog-btn" data-dx="0" data-dy="-1" data-dz="0">Y −</button>
+                <button class="jog-btn" data-dx="0" data-dy="0" data-dz="-1">Z ↓ (dolů)</button>
+              </div>
+            </div>
+
+            <div class="touch-grid">
+              <button class="btn-secondary touch-btn" data-id="0" id="btn-touch-0">Uložit dotek ID 0 (TL)</button>
+              <button class="btn-secondary touch-btn" data-id="1" id="btn-touch-1">Uložit dotek ID 1 (TR)</button>
+              <button class="btn-secondary touch-btn" data-id="2" id="btn-touch-2">Uložit dotek ID 2 (BR)</button>
+              <button class="btn-secondary touch-btn" data-id="3" id="btn-touch-3">Uložit dotek ID 3 (BL)</button>
+            </div>
+
+            <div class="cal-metrics" id="cal-metrics">
+              Přesnost rozměrů: <strong id="cal-err-mm">-</strong> mm | Rovinnost stolu: <strong id="cal-plane-mm">-</strong> mm
+            </div>
+          </div>
+
+          <div class="cal-step">
+            <h3>Krok C: Bezpečné ověření před prvním kreslením</h3>
+            <div class="btn-row">
+              <button class="btn-primary" id="btn-dry-run">🛡 Suchý test (15 mm nad papírem)</button>
+              <button class="btn-ghost" id="btn-cal-autofill">✨ Auto-kalibrace (jen simulátor)</button>
+              <button class="btn-ghost danger-text" id="btn-cal-reset">Reset kalibrace</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawing & CV Sliders -->
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Parametry kreslení a detekce</h2>
+          </div>
+          <div class="sliders-grid">
+            <label>Přítlak fixy Z [mm]: <strong id="val-pen_down_offset_mm">-2.0</strong>
+              <input type="range" class="cfg-slider" data-key="pen_down_offset_mm" min="-8" max="6" step="0.5" />
+            </label>
+            <label>Výška přejezdu nad papírem [mm]: <strong id="val-pen_up_clearance_mm">25</strong>
+              <input type="range" class="cfg-slider" data-key="pen_up_clearance_mm" min="10" max="60" step="1" />
+            </label>
+            <label>Násobič rychlosti pohybu: <strong id="val-speed_scale">1.0</strong>×
+              <input type="range" class="cfg-slider" data-key="speed_scale" min="0.4" max="2.0" step="0.1" />
+            </label>
+            <label>Práh rozdílu barvy inkoustu (ΔE): <strong id="val-ink_delta_e_threshold">28</strong>
+              <input type="range" class="cfg-slider" data-key="ink_delta_e_threshold" min="12" max="60" step="1" />
+            </label>
+            <label>Min. zaplnění pole pro tah [%]: <strong id="val-ink_fill_threshold">2.5</strong>%
+              <input type="range" class="cfg-slider" data-key="ink_fill_threshold" data-scale="100" min="0.8" max="10" step="0.2" />
+            </label>
+            <label>Výška detekce ruky nad stolem [mm]: <strong id="val-hand_height_mm">35</strong>
+              <input type="range" class="cfg-slider" data-key="hand_height_mm" min="15" max="100" step="5" />
+            </label>
+            <label>Doba ustálení tahu před tahem robota [s]: <strong id="val-move_stability_sec">1.5</strong>
+              <input type="range" class="cfg-slider" data-key="move_stability_sec" min="0.5" max="3.5" step="0.1" />
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-draw-winline" checked />
+              <span>Škrtnout výherní trojici fixou při výhře robotu</span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" id="btn-force-move">⚡ Vynutit potvrzení tahu (nouzově)</button>
+          </div>
+        </div>
+
+        <!-- CV Debug Streams -->
+        <div class="card">
+          <div class="card-head">
+            <h2>4. Diagnostika počítačového vidění</h2>
+          </div>
+          <div class="debug-streams">
+            <div>
+              <div class="debug-label">Narovnaná deska A5 + zaplnění polí</div>
+              <img class="debug-img" id="img-board" src="/api/video/board" alt="Narovnaná deska" />
+            </div>
+            <div>
+              <div class="debug-label">Maska inkoustu a hloubková mapa D435i</div>
+              <img class="debug-img" id="img-debug" src="/api/video/debug" alt="Masky vidění" />
+            </div>
+          </div>
+          <div class="fills-grid" id="fills-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
